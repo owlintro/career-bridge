@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Карьерный мост">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>Карьерный мост</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230e1524'/%3E%3Cstop offset='1' stop-color='%230058b3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23fff' font-family='-apple-system,system-ui,sans-serif' font-size='26' font-weight='700'%3E3D%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-subtle: #f5f5f7;
+      --ink-1: #1d1d1f;
+      --ink-2: #6e6e73;
+      --ink-3: #86868b;
+      --blue: #0071e3;
+      --blue-soft: rgba(0, 113, 227, 0.09);
+      --blue-border: rgba(0, 113, 227, 0.18);
+      --green-soft: rgba(52, 199, 89, 0.11);
+      --green-ink: #1a7f37;
+      --amber: #9a5700;
+      --amber-soft: rgba(255, 149, 0, 0.10);
+      --amber-border: rgba(255, 149, 0, 0.22);
+      --purple-soft: rgba(88, 86, 214, 0.09);
+      --purple-ink: #4644a3;
+      --border: rgba(0, 0, 0, 0.055);
+      --border-strong: rgba(0, 0, 0, 0.10);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+      --shadow-hover: 0 6px 22px rgba(0, 0, 0, 0.055);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --track: rgba(118, 118, 128, 0.12);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink-1);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      line-height: 1.48;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input { font-family: var(--font); }
+
+    /* Sticky frosted-glass header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 245, 247, 0.84);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0f172a 0%, #0a3d7c 100%);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 113, 227, 0.22);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+    .global-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 2px 0;
+      min-width: 0;
+    }
+    .global-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .tab-btn:hover { background: rgba(0, 0, 0, 0.05); color: var(--ink-1); }
+    .tab-btn.active { background: var(--ink-1); color: #fff; }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px max(20px, env(safe-area-inset-right, 20px)) max(64px, calc(48px + env(safe-area-inset-bottom, 0px))) max(20px, env(safe-area-inset-left, 20px));
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Surfaces */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      transition: box-shadow 0.2s ease;
+    }
+    .card:hover { box-shadow: var(--shadow-hover); }
+
+    .section-block { margin-bottom: 28px; }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 2px 12px;
+      flex-wrap: wrap;
+    }
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .section-sub {
+      margin: -4px 2px 12px;
+      font-size: 13px;
+      color: var(--ink-2);
+      max-width: 780px;
+    }
+    .section-note { font-size: 12.5px; color: var(--ink-3); }
+
+    .section-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: rgba(0, 0, 0, 0.055);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      max-width: 100%;
+    }
+    .section-pill.blue { background: var(--blue-soft); color: var(--blue); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-green { background: var(--green-soft); color: var(--green-ink); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple-ink); }
+    .badge-gray { background: rgba(0, 0, 0, 0.055); color: var(--ink-2); }
+
+    /* Hero */
+    .hero-card { padding: 24px 26px; margin-bottom: 24px; gap: 15px; }
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+    .hero-sub {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      max-width: 760px;
+    }
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .hero-facts.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fact-box {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .fact-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--ink-3);
+    }
+    .fact-value {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-1);
+    }
+    .fact-hint { font-size: 12px; color: var(--ink-2); }
+
+    /* Local filter & search */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--track);
+      padding: 3px;
+      border-radius: 12px;
+      gap: 2px;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .segmented::-webkit-scrollbar { display: none; }
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .seg-btn:hover { color: var(--ink-1); }
+    .seg-btn.active {
+      background: #fff;
+      color: var(--ink-1);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+    }
+    .seg-count { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; font-weight: 600; }
+    .seg-btn.active .seg-count { color: var(--ink-2); }
+
+    .search-wrap { position: relative; flex: 1 1 200px; max-width: 280px; }
+    .search-input {
+      width: 100%;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-1);
+      font-size: 14px;
+      padding: 8px 34px 8px 34px;
+      border-radius: 11px;
+      box-shadow: var(--shadow);
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .search-input::placeholder { color: var(--ink-3); }
+    .search-input:focus {
+      border-color: rgba(0, 113, 227, 0.45);
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12);
+    }
+    .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: var(--ink-3); pointer-events: none; }
+    .search-clear {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      border: none; background: rgba(118, 118, 128, 0.18); color: var(--ink-2);
+      width: 20px; height: 20px; border-radius: 999px; font-size: 13px; line-height: 1;
+      cursor: pointer; display: none; align-items: center; justify-content: center; padding: 0;
+    }
+    .search-clear.visible { display: inline-flex; }
+
+    /* Grids */
+    .split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .modules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+
+    /* Node Flow */
+    .node-flow {
+      display: grid;
+      grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr;
+      align-items: stretch;
+    }
+    .node-arrow { display: flex; align-items: center; justify-content: center; color: var(--ink-3); }
+    .node-arrow svg { width: 18px; height: 18px; }
+    .node-pill-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .node-pill-card.accent { background: var(--blue-soft); border-color: var(--blue-border); }
+    .node-pill-title { font-size: 13.5px; font-weight: 700; color: var(--ink-1); }
+    .node-pill-sub { font-size: 12px; color: var(--ink-2); }
+
+    /* Priority steps */
+    .priority-list { display: flex; flex-direction: column; gap: 9px; }
+    .priority-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .priority-item:hover { background: var(--blue-soft); border-color: var(--blue-border); }
+    .priority-num {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      margin-top: 1px;
+    }
+    .priority-body { flex: 1; min-width: 0; }
+    .priority-title { font-size: 13.5px; font-weight: 600; color: var(--ink-1); }
+    .priority-note { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13.5px;
+    }
+    .callout.neutral { background: var(--surface-subtle); border-color: var(--border); }
+    .callout-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .callout-title { font-weight: 650; color: var(--ink-1); }
+    .callout-text { font-size: 13px; color: #5c3400; }
+    .callout.neutral .callout-text { color: var(--ink-2); }
+
+    /* Market Ladder */
+    .market-card { gap: 13px; }
+    .market-rows { display: flex; flex-direction: column; gap: 11px; }
+    .market-row, .market-axis {
+      display: grid;
+      grid-template-columns: minmax(0, 300px) 1fr auto;
+      align-items: center;
+      gap: 14px;
+    }
+    .market-axis { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .market-axis-ticks { display: flex; justify-content: space-between; }
+    .market-label-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-1);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .market-label-sub { font-size: 12px; color: var(--ink-3); }
+    .market-track { position: relative; height: 10px; background: rgba(118, 118, 128, 0.12); border-radius: 999px; overflow: hidden; }
+    .market-range { position: absolute; top: 0; bottom: 0; border-radius: 999px; min-width: 8px; }
+    .market-range.dump { background: #c7c7cc; }
+    .market-range.mid { background: #5ac8fa; }
+    .market-range.anchor { background: var(--blue); }
+    .market-range.target { background: #34c759; }
+    .market-range.bench { background: #5856d6; }
+    .market-val { font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--ink-1); white-space: nowrap; text-align: right; min-width: 126px; }
+
+    /* Resource / Module Cards */
+    .item-card { padding: 19px 20px; gap: 10px; }
+    .item-card.urgent-card {
+      border-color: var(--amber-border);
+      background: linear-gradient(180deg, rgba(255, 149, 0, 0.045) 0%, #fff 40%);
+    }
+    .item-card.done {
+      border-color: rgba(52, 199, 89, 0.30);
+      background: linear-gradient(180deg, rgba(52, 199, 89, 0.025) 0%, #fff 36%);
+    }
+    .item-top { display: flex; align-items: flex-start; gap: 12px; }
+    .item-head-text { flex: 1; min-width: 0; }
+    .item-title { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.3; color: var(--ink-1); }
+    .item-card.done .item-title { color: var(--ink-2); text-decoration: line-through; }
+    .item-source { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+    .item-desc { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.46; flex: 1; }
+    .item-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .item-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(0, 0, 0, 0.05); }
+
+    /* Apple Reminders circular checkbox */
+    .check-circle {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 23px;
+      height: 23px;
+      min-width: 23px;
+      border-radius: 999px;
+      border: 1.8px solid rgba(0, 113, 227, 0.48);
+      background: #fff;
+      margin: 1px 0 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .check-circle:checked { background: #34c759; border-color: #34c759; }
+    .check-circle:checked::after {
+      content: "";
+      width: 5px;
+      height: 10px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-1px, -1px);
+    }
+    .check-circle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-1);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-subtle); }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #0066cc; border-color: #0066cc; }
+    .btn-link { background: var(--blue-soft); border-color: var(--blue-border); color: var(--blue); text-decoration: none; }
+    .btn-link:hover { background: rgba(0, 113, 227, 0.14); text-decoration: none; }
+    .btn.copied { background: var(--green-soft); border-color: rgba(52, 199, 89, 0.35); color: var(--green-ink); }
+
+    /* Navigation banner */
+    .bridge-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
+    }
+    .bridge-banner.subtle {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      box-shadow: none;
+      padding: 14px 16px;
+    }
+
+    .steps-ol { margin: 0; padding-left: 19px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; }
+    .card code, .app-footer code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--ink-2);
+      font-size: 14px;
+    }
+    .app-footer {
+      margin-top: 26px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; font-weight: 600; }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .topbar-inner { flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 16px; }
+      .node-flow { grid-template-columns: 1fr; gap: 8px; }
+      .node-arrow { height: 18px; transform: rotate(90deg); }
+      .market-row, .market-axis { grid-template-columns: 1fr; gap: 5px; }
+      .market-val { text-align: left; min-width: 0; }
+      .market-axis { display: none; }
+    }
+    @media (max-width: 720px) {
+      .split-grid, .hero-facts, .hero-facts.cols-2 { grid-template-columns: 1fr; }
+      .container { padding: 16px max(14px, env(safe-area-inset-right, 14px)) max(64px, calc(48px + env(safe-area-inset-bottom, 0px))) max(14px, env(safe-area-inset-left, 14px)); }
+      .search-wrap { max-width: none; width: 100%; }
+      .search-input { font-size: 16px; }
+    }
+    @media (max-width: 480px) {
+      .modules-grid { grid-template-columns: 1fr; }
+      .hero-card { padding: 18px; }
+      .hero-title { font-size: 20px; }
+      .brand h1 { font-size: 17px; }
+      .tab-btn { font-size: 13px; padding: 8px 13px; min-height: 38px; }
+      .seg-btn { padding: 7px 10px; }
+      .btn { min-height: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">3D</div>
+        <h1>Карьерный мост</h1>
+      </div>
+      <nav class="global-tabs" role="tablist" aria-label="Разделы карьерного моста">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="fast">Ускоренная автоматизация</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="full">Полный курс автоматизации</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="logic">Logic R</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ai-visual">AI + Визуал</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tech-art">3D / Technical Artist</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- TAB 1: Ускоренная автоматизация -->
+    <section id="view-fast" class="view active" role="tabpanel">
+      <div class="card hero-card">
+        <div>
+          <h2 class="hero-title">Ускоренная автоматизация (фриланс-стек)</h2>
+          <p class="hero-sub">Карта перехода: выход из биржевого демпинга (1–5 тыс. ₽) в связки 20–60 тыс. ₽ на биржах, прямые B2B-заказы 60–200 тыс. ₽ и найм middle n8n / AI (130–250 тыс. ₽).</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="split-grid">
+          <div class="card">
+            <div class="section-header" style="margin:0;">
+              <div class="section-title-group">
+                <h2 class="section-title" style="font-size:17px;">Рекомендуемый первый шаг</h2>
+                <span class="section-pill blue">5 пунктов</span>
+              </div>
+            </div>
+            <div class="priority-list" id="fast-first-steps"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-header" style="margin:0;">
+              <div class="section-title-group">
+                <h2 class="section-title" style="font-size:17px;">Ориентир по приоритетам</h2>
+              </div>
+            </div>
+            <div class="callout">
+              <div class="callout-head">
+                <span class="callout-title">Флагманский кейс: Chrome-расширение (MV3)</span>
+                <span class="badge badge-amber">P1 · до 10.01.2027</span>
+              </div>
+              <div class="callout-text">Собрать обезличенные скрины, метрики эффекта и описание решения, которое можно сразу презентовать заказчикам и на собеседованиях.</div>
+            </div>
+            <div class="callout neutral">
+              <div class="callout-head">
+                <span class="callout-title">Порядок без перегруза</span>
+                <span class="badge badge-blue">P1 → P2 → P3</span>
+              </div>
+              <div class="callout-text">В P1: упаковка флагманского кейса (Chrome-расширение MV3) до конца праздников (10.01.2027), один русский видеогайд по n8n (Карпухин или Сухов), Postman и параллельно статьи по переговорам. P2 — рост чека (Docker, бейджи n8n, API, JS, SQL). P3 — справочники и книги по задаче.</div>
+            </div>
+            <div class="bridge-banner subtle">
+              <span style="font-size:13px;color:var(--ink-2);">Инженерное расширение — на следующей вкладке.</span>
+              <button type="button" class="btn btn-primary" data-goto-tab="full">Полный курс →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title">Рыночные ориентиры РФ (2025–2026)</h2>
+          </div>
+          <span class="section-note">Открытые обзоры рынка и бирж, без закрытых смет</span>
+        </div>
+        <div class="card market-card">
+          <div class="market-axis">
+            <span></span>
+            <div class="market-axis-ticks">
+              <span>0</span><span>100 тыс.</span><span>200 тыс.</span><span>300 тыс.</span><span>450 тыс. ₽</span>
+            </div>
+            <span style="min-width:126px;text-align:right;">вилка</span>
+          </div>
+          <div class="market-rows" id="market-rows"></div>
+        </div>
+      </div>
+
+      <div class="section-block" id="fast-stack-section">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title">Стек по 4 блокам</h2>
+          </div>
+        </div>
+        <div class="controls-row">
+          <div class="segmented" id="fast-priority-filter" role="group" aria-label="Фильтр по приоритету"></div>
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="9" cy="9" r="6"></circle>
+              <path d="M13.5 13.5L17 17" stroke-linecap="round"></path>
+            </svg>
+            <input type="search" id="fast-search" class="search-input" placeholder="Поиск: n8n, SQL, книги…" aria-label="Поиск по фриланс-стеку">
+            <button type="button" id="fast-search-clear" class="search-clear" aria-label="Очистить поиск">×</button>
+          </div>
+        </div>
+        <div id="fast-modules-container"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="callout neutral" style="background:var(--surface);box-shadow:var(--shadow);">
+          <div class="callout-head"><span class="callout-title">Ярлык 3D на iPhone</span><span class="badge badge-blue">Safari</span></div>
+          <div class="callout-text">Открой эту страницу в Safari → «Поделиться» → «На экран „Домой“». Ссылки на YouTube, Stepik, GitHub, ЛитРес и Яндекс Книги открываются в соответствующих приложениях (если они установлены).</div>
+        </div>
+      </div>
+
+      <footer class="app-footer">
+        <div>Карьерный мост · отметки сохраняются локально в браузере · срез 27.12.2026</div>
+      </footer>
+    </section>
+
+    <!-- TAB 2: Полный курс автоматизации -->
+    <section id="view-full" class="view" role="tabpanel">
+      <div class="card hero-card">
+        <div>
+          <h2 class="hero-title">Полный курс автоматизации</h2>
+          <p class="hero-sub">Инженерное расширение поверх фриланс-стека: практика Google Antigravity, 6-модульный мини-курс по инженерному стеку JS / userscript (архитектура, AST, сборщик, автотесты, SDD) и словарь с 72 карточками.</p>
+        </div>
+        <div class="node-flow">
+          <div class="node-pill-card accent"><div class="node-pill-title">1. Фриланс-стек</div><div class="node-pill-sub">база (вкладка 1)</div></div>
+          <div class="node-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></div>
+          <div class="node-pill-card"><div class="node-pill-title">2. Antigravity</div><div class="node-pill-sub">практика после 1-го видео</div></div>
+          <div class="node-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></div>
+          <div class="node-pill-card"><div class="node-pill-title">3. Инженерный стек</div><div class="node-pill-sub">6 модулей на русском</div></div>
+          <div class="node-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></div>
+          <div class="node-pill-card"><div class="node-pill-title">4. Словарь Anki</div><div class="node-pill-sub">72 карточки терминов</div></div>
+        </div>
+      </div>
+
+      <div id="full-modules-container"></div>
+
+      <div class="section-block">
+        <div class="bridge-banner">
+          <button type="button" class="btn btn-link" data-goto-tab="fast">← Ускоренная автоматизация</button>
+          <button type="button" class="btn btn-primary" data-goto-tab="logic">Logic R →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Logic R («Логика и Хаос») -->
+    <section id="view-logic" class="view" role="tabpanel">
+      <div class="card hero-card">
+        <div>
+          <h2 class="hero-title">Курс Logic R («Логика и Хаос»)</h2>
+          <p class="hero-sub">Системное и вероятностное мышление отдельной ступенью сразу после полного курса автоматизации: помогает трезво оценивать решения, риски и неопределённость.</p>
+        </div>
+        <div class="hero-facts">
+          <div class="fact-box">
+            <span class="fact-label">Объём</span>
+            <span class="fact-value">14 модулей</span>
+            <span class="fact-hint">системная и вероятностная логика</span>
+          </div>
+          <div class="fact-box">
+            <span class="fact-label">Разделы</span>
+            <span class="fact-value">3 вкладки</span>
+            <span class="fact-hint">Программа, Библиотека, Навигатор</span>
+          </div>
+          <div class="fact-box">
+            <span class="fact-label">Формат</span>
+            <span class="fact-value">Веб-приложение</span>
+            <span class="fact-hint">автономно, готово к старту</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="callout neutral" style="background:var(--surface);box-shadow:var(--shadow);">
+          <div class="callout-head">
+            <span class="callout-title">Спокойный вход</span>
+            <span class="badge badge-blue">без расписания</span>
+          </div>
+          <div class="callout-text">Открывать по желанию с любой темы 1-го модуля как короткое чтение на 15 минут.</div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="modules-grid" id="logic-modules-container"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="bridge-banner">
+          <button type="button" class="btn btn-link" data-goto-tab="full">← Полный курс автоматизации</button>
+          <button type="button" class="btn btn-primary" data-goto-tab="ai-visual">AI + Визуал →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: AI + Визуал -->
+    <section id="view-ai-visual" class="view" role="tabpanel">
+      <div class="card hero-card">
+        <div>
+          <h2 class="hero-title">AI + Визуал</h2>
+          <p class="hero-sub">Связующее звено между логикой/автоматизацией и 3D: визуальные и генеративные ноды (ComfyUI, ИИ-видео, DaVinci Resolve).</p>
+        </div>
+        <div class="hero-facts cols-2">
+          <div class="fact-box">
+            <span class="fact-label">Курс ИИ-видео</span>
+            <span class="fact-value">12 модулей / 44 урока</span>
+            <span class="fact-hint">бесплатные уроки + AI-наставник</span>
+          </div>
+          <div class="fact-box">
+            <span class="fact-label">Нодовый мост</span>
+            <span class="fact-value">ComfyUI</span>
+            <span class="fact-hint">от 3D-блокаута к нейросетям</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="modules-grid" id="ai-modules-container"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="bridge-banner">
+          <button type="button" class="btn btn-link" data-goto-tab="logic">← Logic R</button>
+          <button type="button" class="btn btn-primary" data-goto-tab="tech-art">3D / Technical Artist →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 3D / Technical Artist -->
+    <section id="view-tech-art" class="view" role="tabpanel">
+      <div class="card hero-card">
+        <div>
+          <h2 class="hero-title">3D / Technical Artist</h2>
+          <p class="hero-sub">Целевая отрасль, не хобби: переносим нодовую логику и автоматизацию в 3D и GameDev-пайплайны без сухой зубрёжки C++ (Material Graph, Blueprints, Sequencer, ткань и волосы).</p>
+        </div>
+        <div class="hero-facts">
+          <div class="fact-box">
+            <span class="fact-label">Подход</span>
+            <span class="fact-value">Ноды</span>
+            <span class="fact-hint">Material Graph и Blueprints</span>
+          </div>
+          <div class="fact-box">
+            <span class="fact-label">Инструменты</span>
+            <span class="fact-value">UE5 + CLO 3D</span>
+            <span class="fact-hint">плюс Maya, ZBrush, Blender, AE</span>
+          </div>
+          <div class="fact-box">
+            <span class="fact-label">Раздача Fab</span>
+            <span class="fact-value">до 29.12.2026</span>
+            <span class="fact-hint">забрать без установки UE5</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="callout">
+          <div class="callout-head">
+            <span class="callout-title">Дайджест Fab (декабрь 2026): забрать в библиотеку без установки UE5</span>
+            <span class="badge badge-amber">до 29.12.2026</span>
+          </div>
+          <div class="callout-text">Frostscape (динамический снег и ветер Pivot Painter 2.0; лицензия без ИИ), Inspection System Pro by Moonville (Blueprint без C++), VLGS 2D Sidescroller Framework. Quixel Megascans + 44 дерева Megaplants доступны на Fab бесплатно бессрочно с разрешением на использование с ИИ.</div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="modules-grid" id="td-modules-container"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="bridge-banner">
+          <button type="button" class="btn btn-link" data-goto-tab="ai-visual">← AI + Визуал</button>
+          <button type="button" class="btn btn-link" data-goto-tab="fast">К первой вкладке</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "career_bridge_v1";
+      const TAB_KEY = "career_bridge_last_tab";
+      const VALID_TABS = ["fast", "full", "logic", "ai-visual", "tech-art"];
+
+      const FAST_BLOCKS = [
+        { id: "n8n", label: "1. n8n и AI-агенты (главный рычаг чека)", note: "Начни с одного из двух русских видеогайдов; официальные курсы — вторым заходом за бейджами." },
+        { id: "api", label: "2. REST API, JSON, JavaScript и SQL", note: "Postman идёт в P1; контракты API, выборочный JS и SQL-тренажёр закрываются в P2 под чеки 100k+." },
+        { id: "infra", label: "3. Self-host (Docker), Chrome MV3 и GAS", note: "Linux + Docker нужны для self-hosted n8n на сервере клиента; MV3, Хабр и книга по таблицам — по задаче (P3)." },
+        { id: "neg", label: "4. Переговоры, цена, правки и флагманский кейс", note: "Флагманский кейс вынесен в P1 (до 10.01.2027). Материалы bureau.ru и kinzhal.media идут параллельно с техникой; книги — фоном или в подписке." }
+      ];
+
+      const FULL_GROUPS = [
+        { id: "antigravity", label: "Практика из большого «Карьерного моста»", badge: "Большой мост", badgeCls: "badge-blue", note: "Конспект по 1-му видео Google Antigravity уже готов." },
+        { id: "mh-course", label: "Мини-курс по инженерному стеку JS / userscript (6 модулей)", badge: "На русском", badgeCls: "badge-purple", note: "Архитектура, сборка userscript'ов, поиск по AST, автотесты и работа с brownfield-кодом." },
+        { id: "glossary", label: "Словарь и карточки терминов", badge: "Справочник", badgeCls: "badge-gray", note: "Простые русские объяснения английских терминов без встречного жаргона." }
+      ];
+
+      const FIRST_STEPS = [
+        { num: 1, title: "Упаковать флагманское Chrome-расширение в рабочий кейс", note: "До конца праздников (10.01.2027): собрать обезличенные скрины, метрики эффекта и оформить презентацию кейса.", targetPrio: "P1", urgent: true },
+        { num: 2, title: "Один из двух русских видеогайдов по n8n", note: "Карпухин (5+ ч) или Сухов (3 ч).", targetPrio: "P1" },
+        { num: 3, title: "Бесплатный курс «Postman для тестирования API» на Stepik", note: "100+ практических заданий по GET/POST/PUT/DELETE и JSON.", targetPrio: "P1" },
+        { num: 4, title: "Открытые материалы bureau.ru и kinzhal.media о переговорах", note: "Параллельно: «бюджет переговоров», позиция «без нужды», работа «в мире клиента».", targetPrio: "P1" },
+        { num: 5, title: "Минимальный Linux + Docker для self-hosted n8n", note: "Развёртывание на сервере клиента под более высокий чек.", targetPrio: "P2" }
+      ];
+
+      const MARKET_LEVELS = [
+        { title: "Демпинг на биржах (Kwork / FL.ru)", sub: "простой GAS, базовый n8n, простой парсер", min: 1, max: 5, label: "1 000–5 000 ₽", cls: "dump" },
+        { title: "Продвинутый парсер / ветвлённый n8n", sub: "биржи фриланса", min: 5, max: 25, label: "5 000–25 000 ₽+", cls: "mid" },
+        { title: "Функциональное расширение Chrome", sub: "DOM, API, настройки (сложные от 50 тыс. ₽)", min: 10, max: 35, label: "10 000–35 000 ₽+", cls: "anchor", tag: "уровень флагмана" },
+        { title: "Сквозная связка под ключ (биржи)", sub: "урезанный MVP от 10–15 тыс. ₽", min: 20, max: 60, label: "20 000–60 000 ₽", cls: "anchor" },
+        { title: "Прямые заказы: бот / сценарий (VC.ru)", sub: "вне бирж, один процесс", min: 15, max: 40, label: "15 000–40 000 ₽", cls: "mid" },
+        { title: "Прямая комплексная автоматизация", sub: "сервисы, CRM, ИИ (вне бирж)", min: 60, max: 200, label: "60 000–200 000 ₽", cls: "target", tag: "цель" },
+        { title: "Найм n8n / автоматизация: Junior", sub: "РФ, на руки", min: 60, max: 110, label: "60 000–110 000 ₽", cls: "mid" },
+        { title: "Найм n8n / автоматизация: Middle", sub: "API, вебхуки, CRM, LLM (на руки)", min: 130, max: 250, label: "130 000–250 000 ₽", cls: "target", tag: "цель" },
+        { title: "Senior Backend (ориентир масштаба)", sub: "Хабр Карьера: медиана ~280–283к; вакансии чаще 300–450к+", min: 270, max: 450, label: "300 000–450 000+ ₽", cls: "bench" }
+      ];
+
+      const ITEMS = [
+        // Tab 1: Ускоренная автоматизация (19)
+        {
+          tab: "fast", block: "n8n", priority: "P1",
+          id: "n8n-karpukhin",
+          title: "«ПОЛНЫЙ ГАЙД на n8n. ИИ агенты и автоматизации»",
+          source: "YouTube · Владимир Карпухин",
+          desc: "5+ часов: JSON, API, HTTP-запросы, вебхуки, AI Agents, RAG и MCP. Выбрать этот ролик ИЛИ гайд Сухова.",
+          badges: [{ text: "P1 · Шаг 2", cls: "badge-blue" }, { text: "1 из 2", cls: "badge-amber" }, { text: "Бесплатно", cls: "badge-green" }, { text: "RU · 5+ ч", cls: "badge-gray" }],
+          links: [{ label: "Смотреть на YouTube", url: "https://www.youtube.com/watch?v=tUufFo-JTZQ" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "n8n", priority: "P1",
+          id: "n8n-sukhov",
+          title: "«Обучение n8n С Нуля: Все Что Нужно Знать ЗА 3 ЧАСА!»",
+          source: "YouTube · Владимир Сухов",
+          desc: "Ноды Switch / If / Merge / Loop Over Items, Telegram-боты, HTTP-запросы и первый AI-агент с памятью.",
+          badges: [{ text: "P1 · Шаг 2 альт.", cls: "badge-blue" }, { text: "1 из 2", cls: "badge-amber" }, { text: "Бесплатно", cls: "badge-green" }, { text: "RU · 3 ч", cls: "badge-gray" }],
+          links: [{ label: "Смотреть на YouTube", url: "https://www.youtube.com/watch?v=WD45hW8NzLE" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "n8n", priority: "P2",
+          id: "n8n-official",
+          title: "Официальные курсы n8n (с бейджами)",
+          source: "docs.n8n.io · learn.n8n.io",
+          desc: "Официальная программа разработчиков n8n (EN + переводчик в браузере); по итогам выдают бейджи.",
+          badges: [{ text: "P2 · Бейджи", cls: "badge-green" }, { text: "Бесплатно", cls: "badge-green" }, { text: "EN + переводчик", cls: "badge-gray" }],
+          links: [{ label: "docs.n8n.io/courses", url: "https://docs.n8n.io/courses" }, { label: "learn.n8n.io", url: "https://learn.n8n.io/" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "api", priority: "P1",
+          id: "stepik-postman",
+          title: "«Postman для тестирования API: Начальный уровень»",
+          source: "Stepik",
+          desc: "26 уроков, 100+ практических заданий: GET / POST / PUT / DELETE, JSON, проверки и автотесты.",
+          badges: [{ text: "P1 · Шаг 3", cls: "badge-blue" }, { text: "Бесплатно", cls: "badge-green" }, { text: "RU", cls: "badge-gray" }],
+          links: [{ label: "Открыть на Stepik", url: "https://stepik.org/course/120679" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "api", priority: "P2",
+          id: "stepik-api-sa",
+          title: "«API и интеграции для системного аналитика: первые 10 шагов»",
+          source: "Stepik",
+          desc: "Около 6 ч, 10 практических уроков: HTTP-обмен, контракты REST API (OpenAPI 3), синхронные и асинхронные запросы.",
+          badges: [{ text: "P2 · API", cls: "badge-green" }, { text: "Бесплатно", cls: "badge-green" }, { text: "RU · ~6 ч", cls: "badge-gray" }],
+          links: [{ label: "Открыть на Stepik", url: "https://stepik.org/course/310135" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "api", priority: "P2",
+          id: "js-fetch-async",
+          title: "JavaScript под интеграции: fetch и async/await",
+          source: "learn.javascript.ru",
+          desc: "Брать выборочно разделы про сетевые запросы (fetch) и async/await с try...catch.",
+          badges: [{ text: "P2 · JS", cls: "badge-green" }, { text: "Бесплатно", cls: "badge-green" }, { text: "RU", cls: "badge-gray" }],
+          links: [{ label: "fetch", url: "https://learn.javascript.ru/fetch" }, { label: "async/await", url: "https://learn.javascript.ru/async-await" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "api", priority: "P2",
+          id: "stepik-sql",
+          title: "«Интерактивный тренажер по SQL» (начальный уровень)",
+          source: "Stepik · курс #63054",
+          desc: "Под чеки 100k+: практика реальных SQL-запросов прямо в браузере без установки СУБД.",
+          badges: [{ text: "P2 · 100k+", cls: "badge-green" }, { text: "Бесплатно", cls: "badge-green" }, { text: "RU", cls: "badge-gray" }],
+          links: [{ label: "Открыть на Stepik", url: "https://stepik.org/course/63054" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "infra", priority: "P2",
+          id: "stepik-linux",
+          title: "«Введение в Linux»",
+          source: "Stepik",
+          desc: "Минимум для сервера: терминал, навигация по файлам и подключение по SSH.",
+          badges: [{ text: "P2 · Self-host", cls: "badge-blue" }, { text: "Бесплатно", cls: "badge-green" }, { text: "RU", cls: "badge-gray" }],
+          links: [{ label: "Открыть на Stepik", url: "https://stepik.org/course/73" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "infra", priority: "P2",
+          id: "stepik-docker-yc",
+          title: "«Знакомство с Docker» (Yandex Cloud)",
+          source: "Stepik · Yandex Cloud",
+          desc: "Образы, контейнеры, Dockerfile и Docker Compose для запуска self-hosted n8n.",
+          badges: [{ text: "P2 · Self-host", cls: "badge-blue" }, { text: "Бесплатно", cls: "badge-green" }, { text: "RU", cls: "badge-gray" }],
+          links: [{ label: "Открыть на Stepik", url: "https://stepik.org/course/253174" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "infra", priority: "P2",
+          id: "stepik-docker-alt",
+          title: "«Docker для начинающих + практический опыт»",
+          source: "Stepik",
+          desc: "Альтернатива курсу Yandex Cloud с интерактивными заданиями прямо в браузере.",
+          badges: [{ text: "P2 · Альтернатива", cls: "badge-gray" }, { text: "Бесплатно", cls: "badge-green" }, { text: "RU", cls: "badge-gray" }],
+          links: [{ label: "Открыть на Stepik", url: "https://stepik.org/course/123300" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "infra", priority: "P2",
+          id: "n8n-docker-docs",
+          title: "Self-host n8n через Docker (официальные доки)",
+          source: "docs.n8n.io",
+          desc: "Развёртывание n8n на сервере клиента: весомый аргумент под прямые B2B-заказы.",
+          badges: [{ text: "P2 · Self-host", cls: "badge-blue" }, { text: "Бесплатно", cls: "badge-green" }, { text: "EN + переводчик", cls: "badge-gray" }],
+          links: [{ label: "n8n Docker docs", url: "https://docs.n8n.io/hosting/installation/docker/" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "infra", priority: "P3",
+          id: "chrome-mv3-docs",
+          title: "Chrome Extensions — Manifest V3",
+          source: "developer.chrome.com",
+          desc: "Официальная документация по Manifest V3 (опора для коммерческих расширений).",
+          badges: [{ text: "P3 · Справочник", cls: "badge-purple" }, { text: "Бесплатно", cls: "badge-green" }, { text: "EN + переводчик", cls: "badge-gray" }],
+          links: [{ label: "Chrome MV3 docs", url: "https://developer.chrome.com/docs/extensions/" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "infra", priority: "P3",
+          id: "habr-gas-mv3",
+          title: "Разборы на Хабре: Google Apps Script и Manifest V3",
+          source: "Хабр",
+          desc: "Практические русскоязычные статьи под реальные рабочие сценарии.",
+          badges: [{ text: "P3 · Справочник", cls: "badge-purple" }, { text: "Бесплатно", cls: "badge-green" }, { text: "RU", cls: "badge-gray" }],
+          links: [{ label: "Хабр: GAS", url: "https://habr.com/ru/search/?q=Google+Apps+Script" }, { label: "Хабр: Manifest V3", url: "https://habr.com/ru/search/?q=Manifest+V3+Chrome" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "infra", priority: "P3",
+          id: "book-gsheets",
+          title: "«Google Таблицы. Это просто»",
+          source: "Евгений Намоконов, Ренат Шагабутдинов",
+          desc: "Прикладная книга по формулам и структуре Google Таблиц.",
+          badges: [{ text: "P3 · Книга", cls: "badge-purple" }, { text: "Платно / подписка", cls: "badge-gray" }, { text: "RU", cls: "badge-gray" }],
+          links: [{ label: "ЛитРес", url: "https://www.litres.ru/book/evgeniy-namokonov/google-tablicy-eto-prosto-funkcii-i-priemy-26538784/" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "neg", priority: "P1",
+          id: "neg-bureau-kinzhal",
+          title: "Переговоры и цена: Бюро Горбунова и «Кинжал»",
+          source: "bureau.ru · kinzhal.media",
+          desc: "Открытые статьи параллельно с техникой: «бюджет переговоров», позиция «без нужды», работа «в мире клиента».",
+          badges: [{ text: "P1 · Шаг 4", cls: "badge-blue" }, { text: "Бесплатно", cls: "badge-green" }, { text: "RU", cls: "badge-gray" }],
+          links: [{ label: "Бюро: бюджет", url: "https://bureau.ru/lectures/clients/byudzhet-peregovorov/" }, { label: "Кинжал: бюджет", url: "https://kinzhal.media/such-budget/" }, { label: "Кинжал: продажи", url: "https://kinzhal.media/sales-love/" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "neg", priority: "P1", urgent: true,
+          id: "case-flagship",
+          title: "Упаковка флагманского кейса (Chrome-расширение MV3)",
+          source: "Портфолио · до 10.01.2027 (конец праздников)",
+          desc: "Собрать обезличенные скрины, метрики и описание эффекта и упаковать всё в рабочий кейс, который можно показывать заказчикам и на собеседованиях (+ резюме под найм и НПД).",
+          badges: [{ text: "P1 · Шаг 1", cls: "badge-blue" }, { text: "До 10.01.2027", cls: "badge-amber" }, { text: "Флагман", cls: "badge-gray" }],
+          links: [], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "neg", priority: "P3",
+          id: "book-ilyakhov",
+          title: "«Правки, деньги, два ствола»",
+          source: "Максим Ильяхов, Михаил Розов",
+          desc: "Сметы, оценка проектов, границы и работа с правками.",
+          badges: [{ text: "P3 · Книга", cls: "badge-purple" }, { text: "Платно / подписка", cls: "badge-gray" }, { text: "RU", cls: "badge-gray" }],
+          links: [{ label: "Яндекс Книги", url: "https://books.yandex.ru/books/pravki-dengi-dva-stvola-kak-rabotat-s-klientom-vesti-peregovory-i-byt-bogatym-Hh7eE6Hb" }, { label: "ЛитРес", url: "https://www.litres.ru/book/maksim-ilyahov/pravki-dengi-dva-stvola-kak-rabotat-s-klientom-vesti-perego-72779653/" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "neg", priority: "P3",
+          id: "book-camp",
+          title: "«Сначала скажите „нет“»",
+          source: "Джим Кэмп",
+          desc: "Как спокойно называть нормальную цену и не бояться потерять клиента.",
+          badges: [{ text: "P3 · Книга", cls: "badge-purple" }, { text: "Платно / подписка", cls: "badge-gray" }, { text: "RU", cls: "badge-gray" }],
+          links: [{ label: "ЛитРес", url: "https://www.litres.ru/book/dzhim-kemp/snachala-skazhite-net-sekrety-professionalnyh-peregovorschikov-8673776/" }], copyQuery: ""
+        },
+        {
+          tab: "fast", block: "neg", priority: "P3",
+          id: "book-kennedy",
+          title: "«Договориться можно обо всём!»",
+          source: "Гэвин Кеннеди",
+          desc: "Как не скатываться в невыгодные компромиссы при торге.",
+          badges: [{ text: "P3 · Книга", cls: "badge-purple" }, { text: "Платно / подписка", cls: "badge-gray" }, { text: "RU", cls: "badge-gray" }],
+          links: [{ label: "Яндекс Книги", url: "https://books.yandex.ru/books/dogovoritsya-mozhno-obo-vsem-kak-dobivatsya-maksimuma-v-lyubyh-peregovorah-SxC13fs3/read-online" }, { label: "ЛитРес", url: "https://www.litres.ru/book/gevin-kennedi/dogovoritsya-mozhno-obo-vsem-kak-dobivatsya-maksimuma-v-luby-11981022/" }], copyQuery: ""
+        },
+
+        // Tab 2: Полный курс автоматизации (8)
+        {
+          tab: "full", fullGroup: "antigravity",
+          id: "antigravity-practice",
+          title: "Google Antigravity: практика после 1-го видео",
+          source: "Большой мост · конспект готов",
+          desc: "Режимы Default/Auto/Turbo, команды /plan, /compact, /browser, MCP, деплой статических приложений и вайб-кодинг.",
+          badges: [{ text: "Конспект есть", cls: "badge-green" }, { text: "Практика", cls: "badge-blue" }],
+          links: [], copyQuery: ""
+        },
+        {
+          tab: "full", fullGroup: "mh-course",
+          id: "mh-course-m1",
+          title: "Модуль 1: Homebrew, Node.js, npm и uv",
+          source: "Инженерный мини-курс",
+          desc: "Три «магазина пакетов» на Mac: что ставится через brew, что через npm/npx (OpenSpec, Repomix) и зачем нужен Python/uv.",
+          badges: [{ text: "RU", cls: "badge-gray" }, { text: "Модуль 1 / 6", cls: "badge-purple" }],
+          links: [{ label: "doka.guide", url: "https://doka.guide/" }, { label: "uv docs", url: "https://docs.astral.sh/uv/" }], copyQuery: ""
+        },
+        {
+          tab: "full", fullGroup: "mh-course",
+          id: "mh-course-m2",
+          title: "Модуль 2: ES Modules (import / export)",
+          source: "Инженерный мини-курс",
+          desc: "Как безопасно разрезать монолит на маленькие файлы с понятной зоной ответственности и точкой входа entry point.",
+          badges: [{ text: "RU", cls: "badge-gray" }, { text: "Модуль 2 / 6", cls: "badge-purple" }],
+          links: [{ label: "learn.js: Модули", url: "https://learn.javascript.ru/modules-intro" }, { label: "Дока: Модули", url: "https://doka.guide/js/modules/" }], copyQuery: ""
+        },
+        {
+          tab: "full", fullGroup: "mh-course",
+          id: "mh-course-m3",
+          title: "Модуль 3: Bundler, Vite и vite-plugin-monkey",
+          source: "Инженерный мини-курс",
+          desc: "Сборка модулей обратно в один .user.js со служебной шапкой (@match, @grant) и живым обновлением HMR.",
+          badges: [{ text: "RU", cls: "badge-gray" }, { text: "Модуль 3 / 6", cls: "badge-purple" }],
+          links: [{ label: "vite.dev", url: "https://vite.dev/" }, { label: "vite-plugin-monkey", url: "https://github.com/lisonge/vite-plugin-monkey" }], copyQuery: ""
+        },
+        {
+          tab: "full", fullGroup: "mh-course",
+          id: "mh-course-m4",
+          title: "Модуль 4: AST, linter, dead code и дубли",
+          source: "Инженерный мини-курс",
+          desc: "Роли утилит: ast-grep (поиск по дереву кода), Biome (линтер/форматтер), jscpd (копипаста), Knip (мёртвые файлы) + dependency-cruiser.",
+          badges: [{ text: "RU", cls: "badge-gray" }, { text: "Модуль 4 / 6", cls: "badge-purple" }],
+          links: [{ label: "astexplorer.net", url: "https://astexplorer.net/" }], copyQuery: ""
+        },
+        {
+          tab: "full", fullGroup: "mh-course",
+          id: "mh-course-m5",
+          title: "Модуль 5: Автотесты (Vitest, fixture, jsdom, Playwright)",
+          source: "Инженерный мини-курс",
+          desc: "Characterization tests для старого кода, обезличенные HTML-фикстуры в jsdom и локальный E2E без обращений к боевым сайтам.",
+          badges: [{ text: "RU", cls: "badge-gray" }, { text: "Модуль 5 / 6", cls: "badge-purple" }],
+          links: [{ label: "vitest.dev", url: "https://vitest.dev/" }], copyQuery: ""
+        },
+        {
+          tab: "full", fullGroup: "mh-course",
+          id: "mh-course-m6",
+          title: "Модуль 6: Brownfield, OpenSpec, Repomix и безопасность",
+          source: "Инженерный мини-курс",
+          desc: "Цикл propose → apply → archive для действующего проекта, упаковка с Secretlint и чеклист перед установкой любых утилит.",
+          badges: [{ text: "RU", cls: "badge-gray" }, { text: "Модуль 6 / 6", cls: "badge-purple" }],
+          links: [{ label: "openspec.dev", url: "https://openspec.dev/" }, { label: "repomix", url: "https://github.com/yamadashy/repomix" }], copyQuery: ""
+        },
+        {
+          tab: "full", fullGroup: "glossary",
+          id: "mh-glossary-cards",
+          title: "Словарь и 72 карточки терминов (Anki / CSV)",
+          source: "Локально · справочник к мини-курсу",
+          desc: "Простые русские объяснения всех английских терминов разработки без встречного жаргона (готовые колоды Anki и CSV).",
+          badges: [{ text: "72 карточки", cls: "badge-gray" }, { text: "Справочник", cls: "badge-gray" }],
+          links: [], copyQuery: ""
+        },
+
+        // Tab 3: Logic R (1)
+        {
+          tab: "logic",
+          id: "logic-r-course",
+          title: "Курс Logic R («Логика и Хаос»)",
+          source: "Автономное веб-приложение · 14 модулей",
+          desc: "Системное и вероятностное мышление. Внутри готового приложения 3 вкладки («Программа», «Библиотека», «Навигатор задач»).",
+          badges: [{ text: "Приложение готово", cls: "badge-green" }, { text: "14 модулей", cls: "badge-gray" }],
+          links: [], copyQuery: ""
+        },
+
+        // Tab 4: AI + Визуал (2)
+        {
+          tab: "ai-visual",
+          id: "ai-video-course",
+          title: "Курс по ИИ-видео и киномонтажу",
+          source: "Автономное веб-приложение · 12 модулей",
+          desc: "44 бесплатных урока: Midjourney V7, LoRA, Kling AI, Higgsfield Soul ID, Runway, DaVinci Resolve, саунд-дизайн + встроенный AI-наставник.",
+          badges: [{ text: "Приложение готово", cls: "badge-green" }, { text: "44 урока", cls: "badge-gray" }],
+          links: [], copyQuery: ""
+        },
+        {
+          tab: "ai-visual",
+          id: "comfyui-bridge",
+          title: "ComfyUI: локальный нодовый мост",
+          source: "Локальная практика",
+          desc: "Связка между 3D-блокаутом / рендер-пассами и нейросетями через нодовый граф.",
+          badges: [{ text: "Бесплатно", cls: "badge-green" }, { text: "Ноды", cls: "badge-purple" }],
+          links: [{ label: "GitHub: ComfyUI", url: "https://github.com/Comfy-Org/ComfyUI" }], copyQuery: ""
+        },
+
+        // Tab 5: 3D / Technical Artist (5)
+        {
+          tab: "tech-art",
+          id: "fab-dec-2026",
+          title: "Дайджест Fab (декабрь 2026)",
+          source: "Fab · до 29.12.2026",
+          desc: "Без установки UE5 добавить в библиотеку Frostscape (лицензия без ИИ), Inspection System Pro by Moonville, VLGS 2D Sidescroller Framework. Quixel Megascans и 44 дерева Megaplants бесплатно бессрочно (можно с ИИ).",
+          badges: [{ text: "До 29.12.2026", cls: "badge-amber" }, { text: "Бесплатно", cls: "badge-green" }],
+          links: [{ label: "Fab: бесплатные сейчас", url: "https://www.fab.com/limited-time-free" }], copyQuery: ""
+        },
+        {
+          tab: "tech-art",
+          id: "ue5-node-pipeline",
+          title: "Unreal Engine 5 через ноды",
+          source: "Целевой стек",
+          desc: "Lumen, Material Graph, Post-Process, Sequencer и Blueprints без сухой зубрёжки C++.",
+          badges: [{ text: "UE5", cls: "badge-amber" }, { text: "Ноды", cls: "badge-gray" }],
+          links: [{ label: "Unreal Engine", url: "https://www.unrealengine.com/" }], copyQuery: ""
+        },
+        {
+          tab: "tech-art",
+          id: "cloth-hair-clo3d",
+          title: "Одежда и волосы: CLO 3D / Marvelous Designer",
+          source: "Специализация персонажа",
+          desc: "Симуляция ткани, выкройки и пайплайн волос под игровые и синематик-сцены.",
+          badges: [{ text: "Одежда и волосы", cls: "badge-gray" }],
+          links: [{ label: "CLO 3D", url: "https://www.clo3d.com/en" }], copyQuery: ""
+        },
+        {
+          tab: "tech-art",
+          id: "sculpt-modeling",
+          title: "Моделирование и скульптинг: Maya, ZBrush, Blender, Nomad Sculpt",
+          source: "Рабочий инструментарий",
+          desc: "Опорный набор для блокаута, ретопологии, скульпта и подготовки сцен под LookDev.",
+          badges: [{ text: "3D-пайплайн", cls: "badge-gray" }],
+          links: [{ label: "Maya", url: "https://www.autodesk.com/products/maya/overview" }, { label: "ZBrush", url: "https://www.maxon.net/en/zbrush" }, { label: "Blender", url: "https://www.blender.org/" }, { label: "Nomad Sculpt", url: "https://nomadsculpt.com/" }], copyQuery: ""
+        },
+        {
+          tab: "tech-art",
+          id: "ae-post-lookdev",
+          title: "After Effects: композ и финальная сборка",
+          source: "Пост-продакшн",
+          desc: "Сборка шоурилов, синематиков и презентационных роликов.",
+          badges: [{ text: "Композ", cls: "badge-gray" }],
+          links: [{ label: "After Effects", url: "https://www.adobe.com/products/aftereffects.html" }], copyQuery: ""
+        }
+      ];
+
+      let activeTab = "fast";
+      let fastPrio = "all";
+      let fastQuery = "";
+
+      let completed = {};
+      try {
+        const savedRaw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (savedRaw && typeof savedRaw === "object") {
+          if (savedRaw.completed && typeof savedRaw.completed === "object") {
+            const validIds = new Set(ITEMS.map(function (m) { return m.id; }));
+            Object.keys(savedRaw.completed).forEach(function (k) {
+              if (validIds.has(k) && savedRaw.completed[k]) completed[k] = true;
+            });
+          }
+          if (VALID_TABS.includes(savedRaw.tab)) activeTab = savedRaw.tab;
+        }
+        const savedTab = localStorage.getItem(TAB_KEY);
+        if (VALID_TABS.includes(savedTab)) activeTab = savedTab;
+      } catch (_) {}
+
+      function persistCompleted() {
+        try {
+          const prev = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          const next = (prev && typeof prev === "object") ? prev : {};
+          next.tab = activeTab;
+          next.completed = completed;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        } catch (_) {}
+      }
+
+      function esc(str) {
+        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      function byTab(t) { return ITEMS.filter(function (m) { return m.tab === t; }); }
+      function copyText(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onDone).catch(fallback);
+        } else fallback();
+        function fallback() {
+          const ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); } catch (_) {}
+          document.body.removeChild(ta); onDone();
+        }
+      }
+
+      function renderCard(m) {
+        const linksHtml = (m.links || []).map(function (l) {
+          return '<a class="btn btn-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' ↗</a>';
+        }).join("");
+        const copyHtml = m.copyQuery
+          ? '<button type="button" class="btn" data-copy-query="' + esc(m.copyQuery) + '" data-copy-default="' + esc(m.copyLabel || "Скопировать") + '">' + esc(m.copyLabel || "Скопировать") + '</button>'
+          : "";
+        const footHtml = (linksHtml || copyHtml) ? '<div class="item-foot">' + linksHtml + copyHtml + '</div>' : "";
+        const done = Boolean(completed[m.id]);
+        return (
+          '<article class="card item-card' + (m.urgent && !done ? " urgent-card" : "") + (done ? " done" : "") + '" data-item-id="' + esc(m.id) + '">' +
+            '<div class="item-top">' +
+              '<input type="checkbox" class="check-circle" data-item-check="' + esc(m.id) + '"' + (done ? " checked" : "") + ' aria-label="Отметить: ' + esc(m.title) + '">' +
+              '<div class="item-head-text">' +
+                '<h3 class="item-title">' + esc(m.title) + '</h3>' +
+                '<div class="item-source">' + esc(m.source) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<p class="item-desc">' + esc(m.desc) + '</p>' +
+            '<div class="item-badges">' + m.badges.map(function (b) { return '<span class="badge ' + esc(b.cls) + '">' + esc(b.text) + '</span>'; }).join("") + '</div>' +
+            footHtml +
+          '</article>'
+        );
+      }
+
+      function renderFast() {
+        document.getElementById("fast-first-steps").innerHTML = FIRST_STEPS.map(function (step) {
+          const styleAttr = step.urgent ? ' style="background:var(--amber-soft);border-color:var(--amber-border);"' : "";
+          return (
+            '<div class="priority-item" data-jump-prio="' + esc(step.targetPrio) + '"' + styleAttr + ' role="button" tabindex="0">' +
+              '<div class="priority-num">' + step.num + '</div>' +
+              '<div class="priority-body">' +
+                '<div class="priority-title">' + esc(step.title) + '</div>' +
+                '<div class="priority-note">' + esc(step.note) + '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        const MAX_K = 450;
+        document.getElementById("market-rows").innerHTML = MARKET_LEVELS.map(function (row) {
+          const left = (row.min / MAX_K) * 100;
+          const width = Math.max(((row.max - row.min) / MAX_K) * 100, 1.8);
+          const tagHtml = row.tag ? '<span class="badge ' + (row.cls === "target" ? "badge-green" : "badge-blue") + '">' + esc(row.tag) + '</span>' : "";
+          return (
+            '<div class="market-row">' +
+              '<div><div class="market-label-title">' + esc(row.title) + tagHtml + '</div><div class="market-label-sub">' + esc(row.sub) + '</div></div>' +
+              '<div class="market-track" aria-hidden="true"><div class="market-range ' + esc(row.cls) + '" style="left:' + left.toFixed(2) + '%;width:' + width.toFixed(2) + '%;"></div></div>' +
+              '<div class="market-val">' + esc(row.label) + '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        renderFastStack();
+      }
+
+      function renderFastStack() {
+        const fast = byTab("fast");
+        const prioItems = [
+          { id: "all", label: "Все 4 блока", count: fast.length },
+          { id: "P1", label: "P1 Сейчас", count: fast.filter(function (m) { return m.priority === "P1"; }).length },
+          { id: "P2", label: "P2 Рост чека", count: fast.filter(function (m) { return m.priority === "P2"; }).length },
+          { id: "P3", label: "P3 Книги и доки", count: fast.filter(function (m) { return m.priority === "P3"; }).length }
+        ];
+        document.getElementById("fast-priority-filter").innerHTML = prioItems.map(function (it) {
+          return '<button type="button" class="seg-btn' + (fastPrio === it.id ? " active" : "") + '" data-prio="' + esc(it.id) + '">' + esc(it.label) + ' <span class="seg-count">' + it.count + '</span></button>';
+        }).join("");
+
+        const q = fastQuery.trim().toLowerCase();
+        const filtered = fast.filter(function (m) {
+          if (fastPrio !== "all" && m.priority !== fastPrio) return false;
+          if (!q) return true;
+          return (m.title + " " + m.source + " " + m.desc + " " + m.badges.map(function (b) { return b.text; }).join(" ")).toLowerCase().includes(q);
+        });
+
+        const container = document.getElementById("fast-modules-container");
+        if (!filtered.length) {
+          container.innerHTML = '<div class="empty-state">По запросу «' + esc(fastQuery) + '» ничего не найдено.</div>';
+          return;
+        }
+        container.innerHTML = FAST_BLOCKS.map(function (b) {
+          const list = filtered.filter(function (m) { return m.block === b.id; });
+          if (!list.length) return "";
+          return (
+            '<div class="section-block" style="margin-bottom:22px;">' +
+              '<div class="section-header">' +
+                '<div class="section-title-group">' +
+                  '<h3 class="section-title" style="font-size:17px;">' + esc(b.label) + '</h3>' +
+                  '<span class="section-pill">' + list.length + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<p class="section-sub">' + esc(b.note) + '</p>' +
+              '<div class="modules-grid">' + list.map(renderCard).join("") + '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function renderFull() {
+        const full = byTab("full");
+        document.getElementById("full-modules-container").innerHTML = FULL_GROUPS.map(function (g) {
+          const list = full.filter(function (m) { return m.fullGroup === g.id; });
+          return (
+            '<div class="section-block">' +
+              '<div class="section-header">' +
+                '<div class="section-title-group">' +
+                  '<span class="badge ' + esc(g.badgeCls) + '">' + esc(g.badge) + '</span>' +
+                  '<h2 class="section-title" style="font-size:18px;">' + esc(g.label) + '</h2>' +
+                  '<span class="section-pill">' + list.length + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<p class="section-sub">' + esc(g.note) + '</p>' +
+              '<div class="modules-grid">' + list.map(renderCard).join("") + '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function setTab(tab) {
+        if (!VALID_TABS.includes(tab)) tab = "fast";
+        activeTab = tab;
+        try { localStorage.setItem(TAB_KEY, tab); } catch (_) {}
+        let activeBtn = null;
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          const isActive = btn.dataset.tab === tab;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", isActive ? "true" : "false");
+          if (isActive) activeBtn = btn;
+        });
+        document.querySelectorAll(".view").forEach(function (v) {
+          v.classList.toggle("active", v.id === "view-" + tab);
+        });
+        if (activeBtn && activeBtn.scrollIntoView) {
+          activeBtn.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { setTab(btn.dataset.tab); });
+      });
+
+      document.querySelector("main").addEventListener("click", function (e) {
+        const gotoBtn = e.target.closest("[data-goto-tab]");
+        if (gotoBtn) { setTab(gotoBtn.dataset.gotoTab); return; }
+
+        const jumpPrio = e.target.closest("[data-jump-prio]");
+        if (jumpPrio) {
+          fastPrio = jumpPrio.dataset.jumpPrio;
+          renderFastStack();
+          const sec = document.getElementById("fast-stack-section");
+          if (sec) window.scrollTo({ top: Math.max(0, sec.getBoundingClientRect().top + window.scrollY - 82), behavior: "smooth" });
+          return;
+        }
+
+        const copyBtn = e.target.closest("[data-copy-query]");
+        if (copyBtn) {
+          const orig = copyBtn.dataset.copyDefault || "Скопировать";
+          copyText(copyBtn.dataset.copyQuery, function () {
+            copyBtn.textContent = "Скопировано";
+            copyBtn.classList.add("copied");
+            setTimeout(function () { copyBtn.textContent = orig; copyBtn.classList.remove("copied"); }, 1300);
+          });
+        }
+      });
+
+      document.querySelector("main").addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const jumpPrio = e.target.closest("[data-jump-prio]");
+        if (!jumpPrio) return;
+        e.preventDefault();
+        fastPrio = jumpPrio.dataset.jumpPrio;
+        renderFastStack();
+        const sec = document.getElementById("fast-stack-section");
+        if (sec) window.scrollTo({ top: Math.max(0, sec.getBoundingClientRect().top + window.scrollY - 82), behavior: "smooth" });
+      });
+
+      document.getElementById("fast-priority-filter").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-prio]");
+        if (!btn) return;
+        fastPrio = btn.dataset.prio;
+        renderFastStack();
+      });
+
+      const si = document.getElementById("fast-search"), sc = document.getElementById("fast-search-clear");
+      si.addEventListener("input", function () {
+        fastQuery = si.value;
+        sc.classList.toggle("visible", si.value.length > 0);
+        renderFastStack();
+      });
+      sc.addEventListener("click", function () {
+        si.value = ""; fastQuery = ""; sc.classList.remove("visible"); si.focus(); renderFastStack();
+      });
+
+      document.querySelector("main").addEventListener("change", function (e) {
+        const cb = e.target.closest("[data-item-check]");
+        if (!cb) return;
+        const id = cb.dataset.itemCheck;
+        if (cb.checked) completed[id] = true;
+        else delete completed[id];
+        persistCompleted();
+        const card = cb.closest(".item-card");
+        if (card) {
+          card.classList.toggle("done", cb.checked);
+          const item = ITEMS.find(function (m) { return m.id === id; });
+          if (item && item.urgent) card.classList.toggle("urgent-card", !cb.checked);
+        }
+      });
+
+      renderFast();
+      renderFull();
+      document.getElementById("logic-modules-container").innerHTML = byTab("logic").map(renderCard).join("");
+      document.getElementById("ai-modules-container").innerHTML = byTab("ai-visual").map(renderCard).join("");
+      document.getElementById("td-modules-container").innerHTML = byTab("tech-art").map(renderCard).join("");
+      setTab(activeTab);
+    })();
+  </script>
+</body>
+</html>
